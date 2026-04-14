@@ -1,0 +1,24 @@
+
+spring:
+  datasource:
+    url: jdbc:snowflake://VANVHFL-JV13983.snowflakecomputing.com/?warehouse=DWH_ANB&db=DB_ANB&schema=SF_SCHEMA_ANB&role=ACCOUNTADMIN&JDBC_QUERY_RESULT_FORMAT=JSON
+    username: ${SNOWFLAKE_USER:placeholder}
+    password: ${SNOWFLAKE_PASSWORD:placeholder}
+    driver-class-name: net.snowflake.client.jdbc.SnowflakeDriver
+
+  jpa:
+    database-platform: org.hibernate.dialect.MySQLDialect
+    hibernate:
+      ddl-auto: none
+    show-sql: true
+    properties:
+      hibernate:
+        jdbc:
+          lob:
+            non_contextual_creation: true
+
+    application:
+    name: sf-service
+
+server:
+  port: 8082
